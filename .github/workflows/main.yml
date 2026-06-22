@@ -20,11 +20,13 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Auto-generate Wrapper & Grant Permission
-        run: gradle wrapper && chmod +x gradlew
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@v3
+        with:
+          gradle-version: '8.6'
 
-      - name: Build Debug APK
-        run: ./gradlew assembleDebug
+      - name: Build Debug APK (Bypass Wrapper)
+        run: gradle assembleDebug
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
