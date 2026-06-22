@@ -25,6 +25,9 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.SpanStyle
 import com.example.data.Nasabah
 import com.example.ui.theme.*
 import com.example.ui.viewmodel.KreditViewModel
@@ -78,7 +81,12 @@ fun DashboardScreen(
                         )
                         Column {
                             Text(
-                                text = "RZ-POS // KREDIT",
+                                text = buildAnnotatedString {
+                                    append("RzKredit ")
+                                    withStyle(style = SpanStyle(color = BrandHold)) {
+                                        append("Mobile")
+                                    }
+                                },
                                 fontSize = 16.sp,
                                 fontWeight = FontWeight.Black,
                                 letterSpacing = (-0.5).sp,
@@ -93,7 +101,7 @@ fun DashboardScreen(
                                 )
                                 Spacer(modifier = Modifier.width(4.dp))
                                 Text(
-                                    text = "TERMINAL KASIR ONLINE v4.0",
+                                    text = "Dashboard Input Kredit",
                                     fontSize = 9.sp,
                                     fontWeight = FontWeight.Bold,
                                     color = MaterialTheme.colorScheme.onBackground.copy(alpha = 0.5f)

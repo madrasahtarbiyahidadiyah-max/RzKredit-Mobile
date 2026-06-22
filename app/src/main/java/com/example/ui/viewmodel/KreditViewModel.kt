@@ -14,7 +14,7 @@ class KreditViewModel(application: Application) : AndroidViewModel(application) 
 
     private val repository: KreditRepository
 
-    // Theme switching (Default is Dark theme to match RZ-POS black cosmic vibe)
+    // Theme switching (Default is Dark theme to match RzKredit Mobile black cosmic vibe)
     private val _isDarkMode = MutableStateFlow(true)
     val isDarkMode: StateFlow<Boolean> = _isDarkMode.asStateFlow()
 
