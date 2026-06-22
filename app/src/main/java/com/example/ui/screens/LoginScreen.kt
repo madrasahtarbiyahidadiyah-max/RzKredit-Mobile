@@ -110,48 +110,6 @@ fun LoginScreen(
                     modifier = Modifier.padding(top = 4.dp, bottom = 24.dp)
                 )
 
-                // Quick Demo Autofill helper card
-                Card(
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .padding(bottom = 20.dp)
-                        .clickable {
-                            usernameInput = "rzkarim"
-                            passwordInput = "rzkarim"
-                            viewModel.resetLoginError()
-                        }
-                        .testTag("demo_autofill_pill"),
-                    shape = RoundedCornerShape(12.dp),
-                    colors = CardDefaults.cardColors(
-                        containerColor = BrandHold.copy(alpha = 0.1f)
-                    ),
-                    border = BorderStroke(
-                        width = 1.dp,
-                        color = BrandHold.copy(alpha = 0.2f)
-                    )
-                ) {
-                    Row(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(12.dp),
-                        verticalAlignment = Alignment.CenterVertically,
-                        horizontalArrangement = Arrangement.Center
-                    ) {
-                        Text(
-                            text = "💡 Demo Auto-Fill: ",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = BrandHold
-                        )
-                        Text(
-                            text = "rzkarim / rzkarim",
-                            fontSize = 11.sp,
-                            fontWeight = FontWeight.Bold,
-                            color = MaterialTheme.colorScheme.onBackground
-                        )
-                    }
-                }
-
                 // Username Input Field
                 OutlinedTextField(
                     value = usernameInput,
@@ -160,7 +118,7 @@ fun LoginScreen(
                         viewModel.resetLoginError()
                     },
                     label = { Text("Username") },
-                    placeholder = { Text("Ketik rzkarim") },
+                    placeholder = { Text("Masukkan Username") },
                     singleLine = true,
                     shape = RoundedCornerShape(14.dp),
                     keyboardOptions = KeyboardOptions(imeAction = ImeAction.Next),
@@ -182,7 +140,7 @@ fun LoginScreen(
                         viewModel.resetLoginError()
                     },
                     label = { Text("Sandi") },
-                    placeholder = { Text("password") },
+                    placeholder = { Text("Masukkan Sandi") },
                     singleLine = true,
                     shape = RoundedCornerShape(14.dp),
                     visualTransformation = if (passwordVisible) VisualTransformation.None else PasswordVisualTransformation(),

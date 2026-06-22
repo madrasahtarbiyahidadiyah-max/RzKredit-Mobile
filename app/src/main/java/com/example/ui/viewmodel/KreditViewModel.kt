@@ -86,12 +86,12 @@ class KreditViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun login(username: String, sandi: String) {
-        if (username.lowercase() == "rzkarim" && sandi == "rzkarim") {
+        if (username.lowercase() == "rzkarim" && sandi == "rzkarim123") {
             _isLoggedIn.value = true
             _loginError.value = null
         } else {
             _isLoggedIn.value = false
-            _loginError.value = "Username atau Sandi Salah! (Gunakan 'rzkarim' / 'rzkarim')"
+            _loginError.value = "Username atau Sandi Salah!"
         }
     }
 
