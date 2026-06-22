@@ -5,6 +5,7 @@ import androidx.compose.animation.fadeIn
 import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
@@ -33,6 +34,8 @@ import androidx.compose.ui.unit.sp
 import com.example.ui.theme.BrandHold
 import com.example.ui.theme.BrandPay
 import com.example.ui.viewmodel.KreditViewModel
+
+import coil.compose.AsyncImage
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -71,28 +74,22 @@ fun LoginScreen(
                     .padding(32.dp),
                 horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                // Outer brand emblem logo with cosmic blue/green layers
+                // Real brand emblem logo loaded with Coil, styled as a 100dp circular portrait card
                 Box(
                     modifier = Modifier
-                        .size(85.dp)
+                        .size(100.dp)
                         .clip(CircleShape)
-                        .background(BrandPay.copy(alpha = 0.15f)),
+                        .background(BrandPay.copy(alpha = 0.1f))
+                        .border(1.5.dp, BrandPay.copy(alpha = 0.4f), CircleShape),
                     contentAlignment = Alignment.Center
                 ) {
-                    Box(
+                    AsyncImage(
+                        model = "https://i.postimg.cc/sfNDS3Mn/Whats-App-Image-2026-06-02-at-10-33-41.jpg",
+                        contentDescription = "RzKredit Logo",
                         modifier = Modifier
-                            .size(60.dp)
+                            .size(94.dp)
                             .clip(CircleShape)
-                            .background(BrandHold.copy(alpha = 0.25f)),
-                        contentAlignment = Alignment.Center
-                    ) {
-                        Icon(
-                            imageVector = Icons.Filled.AccountBalance,
-                            contentDescription = "RzKredit Logo",
-                            tint = BrandPay,
-                            modifier = Modifier.size(32.dp)
-                        )
-                    }
+                    )
                 }
 
                 Spacer(modifier = Modifier.height(20.dp))

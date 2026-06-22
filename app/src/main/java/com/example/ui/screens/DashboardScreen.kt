@@ -28,6 +28,7 @@ import androidx.compose.ui.unit.sp
 import com.example.data.Nasabah
 import com.example.ui.theme.*
 import com.example.ui.viewmodel.KreditViewModel
+import coil.compose.AsyncImage
 
 // Stable Indonesian Rupiah Custom Formatting
 fun formatRupiah(amount: Double): String {
@@ -66,20 +67,15 @@ fun DashboardScreen(
                         verticalAlignment = Alignment.CenterVertically,
                         horizontalArrangement = Arrangement.spacedBy(10.dp)
                     ) {
-                        Box(
+                        // Real app icon image loaded securely via Coil
+                        AsyncImage(
+                            model = "https://i.postimg.cc/sfNDS3Mn/Whats-App-Image-2026-06-02-at-10-33-41.jpg",
+                            contentDescription = "App Emblem",
                             modifier = Modifier
-                                .size(40.dp)
+                                .size(45.dp)
                                 .clip(CircleShape)
-                                .background(BrandPay.copy(alpha = 0.2f)),
-                            contentAlignment = Alignment.Center
-                        ) {
-                            Icon(
-                                imageVector = Icons.Filled.AccountBalance,
-                                contentDescription = "App Emblem",
-                                tint = BrandPay,
-                                modifier = Modifier.size(20.dp)
-                            )
-                        }
+                                .border(1.dp, BrandPay.copy(alpha = 0.3f), CircleShape)
+                        )
                         Column {
                             Text(
                                 text = "RZ-POS // KREDIT",
