@@ -1,0 +1,6 @@
+{
+  "name": "RzKredit Premium",
+  "description": "Premium loan and credit database admin portal featuring precise bookkeeping, payment tracking, custom dark/light theme switching, and local state management.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
